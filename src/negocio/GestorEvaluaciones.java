@@ -90,8 +90,16 @@ public class GestorEvaluaciones {
                     "Debe registrar el motivo u observación de esta decisión.");
         }
 
-        if (decision.equalsIgnoreCase("Aprobado") && ev.getPerro().isRetirado()) {
-            throw new ValidacionException("Este perro ya fue adoptado; no puede aprobar otra adopción.");
+        if (decision.equalsIgnoreCase("Aprobado")) {
+            try {
+                validarSolicitudBasica(ev.getPerro(), ev.getPostulante());
+            } catch (OperacionInvalidaException ex) {
+                throw new ValidacionException(ex.getMessage());
+            }
+            if (!ev.getPostulante().tieneSolicitudDe(ev.getPerro().getCodigo()))
+                throw new ValidacionException("La solicitud ya no está activa.");
+            if (calcularCompatibilidad(ev.getPerro(), ev.getPostulante()).puntaje < PUNTAJE_MINIMO_APROBACION)
+                throw new ValidacionException("La compatibilidad actual es inferior a 80 puntos.");
         }
 
         ev.aplicarDecision(decision, motivo == null ? "" : motivo.trim());
