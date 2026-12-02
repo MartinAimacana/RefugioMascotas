@@ -40,7 +40,6 @@ public class GestorSolicitudes {
 
         Solicitud existente = postulante.obtenerSolicitudDe(perro.getCodigo());
         if (existente != null) {
-            existente.setPreferencia(prefCalculada);
             return existente;
         }
 
