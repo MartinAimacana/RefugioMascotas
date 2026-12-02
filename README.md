@@ -25,4 +25,4 @@ Usuarios de demostración: `admin`, `veterinario`, `conducta`, `evaluador`, `mar
 Se impide aprobar con datos actuales no elegibles, solicitud inexistente o puntaje actual inferior a 80; se protege la eliminación de perros con solicitudes/historial; se conserva preferencia al repetir solicitud. Se mantienen pesos académicos y decisiones humanas. Persistencia, seguimiento, seguridad de producción y criterios avanzados de empate pendientes.
 
 ## Repositorio
-Repositorio: https://github.com/MartinAimacana/RefugioMascotas (publicación no verificada). El ZIP original no incluye .git. Integrar los cambios al repositorio existente conservando historial; cada integrante debe registrar sus aportes reales, no fabricar commits.
+Repositorio: https://github.com/MartinAimacana/RefugioMascotas. El ZIP original no incluye .git. La integración conserva el historial anterior y los commits de asistencia técnica. Cada integrante debe registrar sus aportes reales.
