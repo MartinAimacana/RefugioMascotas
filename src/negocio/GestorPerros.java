@@ -119,6 +119,11 @@ public class GestorPerros {
             throw new OperacionInvalidaException(
                     "No se puede eliminar un perro que ya fue adoptado.");
         }
+        for (Solicitud solicitud : sistema.getSolicitudes())
+            if (solicitud.getPerro().getCodigo() == codigo)
+                throw new OperacionInvalidaException("No se puede eliminar un perro con solicitudes registradas.");
+        if (!p.getHistorialEvaluaciones().isEmpty())
+            throw new OperacionInvalidaException("No se puede eliminar un perro con historial de evaluaciones.");
         sistema.getPerros().remove(p);
     }
 
