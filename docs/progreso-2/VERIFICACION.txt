@@ -1,0 +1,18 @@
+Resultados de la ejecución local de la versión corregida del proyecto, 2 de diciembre de 2026.
+No constituyen ejecución de CI en GitHub. Los archivos Java y capturas se integran desde el paquete local.
+
+VF01 | SI | Carga: 6 perros y 5 postulantes
+VF02 | SI | Milo: En recuperacion
+VF03 | SI | La edad debe ser mayor a cero.
+VF04 | SI | Milo: Listo para evaluacion; 1 control
+VF05 | SI | No existe un perro con el código 999.
+VF06 | SI | Nala / Maria: 100/100; Pendiente
+VF07 | SI | Ya existe una evaluación para esta combinación de perro y postulante.
+VF08 | SI | Rex / Andrea: 35/100
+VF09 | SI | No se puede aprobar directamente con menos de 80 puntos. Registre entrevista, visita domiciliaria o rechazo.
+VF10 | SI | Nala: Aprobado; retirada del proceso
+VF11 | SI | Quicksort: puntajes descendentes
+VF12 | SI | No se puede eliminar un perro con solicitudes registradas.
+VF13 | SI | Solicitud repetida conserva preferencia
+VF14 | SI | Este perro se encuentra en recuperación y no está listo para ser evaluado.
+TOTAL: 14 casos aprobados
