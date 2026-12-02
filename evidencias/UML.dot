@@ -1,0 +1,15 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="white", nodesep=.24, ranksep=.48, pad=.1]; node [shape=record,fontname="DejaVu Sans",fontsize=10,style=filled,fillcolor="#f7f5f5",color="#912342"]; edge [fontname="DejaVu Sans",fontsize=8,color="#48515b"];
+ Sistema [label="{Sistema|- perros: ArrayList\l- postulantes: ArrayList\l- evaluaciones: ArrayList\l- solicitudes: ArrayList\l|+ generarCodigoPerro()\l+ generarCodigoEvaluacion()\l}"];
+ GP [label="{GestorPerros|- sistema: Sistema\l|+ crearCaso(...)\l+ actualizarSalud(...)\l+ actualizarConducta(...)\l+ buscarPorCodigo(int)\l}"];
+ GE [label="{GestorEvaluaciones|- sistema: Sistema\l- gestorSolicitudes: GestorSolicitudes\l|+ evaluarCompatibilidad(...)\l+ registrarDecision(...)\l+ listarOrdenadasPorPuntajeDesc()\l}"];
+ GS [label="{GestorSolicitudes|- sistema: Sistema\l|+ registrarSolicitud(...)\l+ cerrarSolicitudesPorPerro(int)\l}"];
+ P [label="{Perro|- codigo: int\l- salud, conducta, estadoCaso: String\l- retirado: boolean\l- historialControles: ListaEnlazada\l|+ agregarControl(String)\l+ retirarDelProceso()\l}"];
+ E [label="{Evaluacion|- perro: Perro\l- postulante: Postulante\l- evaluador: Evaluador\l- puntaje: int\l- decision: String\l|+ aplicarDecision(...)\l+ contarMovimientosRecursivo()\l}"];
+ S [label="{Solicitud|- perro: Perro\l- postulante: Postulante\l- preferencia: Preferencia\l|+ getPerro()\l+ getPostulante()\l}"];
+ Post [label="{Postulante|- solicitudes: List\l|+ tieneSolicitudDe(int)\l+ registrarEvaluacion(...)\l}"];
+ L [label="{ListaEnlazada\<T\>|- cabeza, cola: Nodo\l- tamano: int\l|+ agregar(T)\l+ contarRecursivo()\l}"];
+ A [label="{AlgoritmosBusquedaOrdenamiento|+ busquedaBinariaPerroPorCodigo(...)\l+ ordenarEvaluacionesPorPuntajeDescQuicksort(...)\l+ ordenarPerrosPorPrioridadSaludInsercion(...)\l}"];
+ 
+ GP->Sistema [style=dashed]; GE->Sistema [style=dashed]; GS->Sistema [style=dashed]; GE->GS [style=dashed]; Sistema->P [label="0..*"]; Sistema->E [label="0..*"]; Sistema->S [label="0..*"]; Sistema->Post [label="0..*"]; E->P [label="1"]; E->Post [label="1"]; S->P [label="1"]; S->Post [label="1"]; P->L [arrowtail=diamond,dir=back]; E->L [arrowtail=diamond,dir=back]; GP->A [style=dashed]; GE->A [style=dashed];
+}
